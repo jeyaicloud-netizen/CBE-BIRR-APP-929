@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBEBirr Plus</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body { background-color: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .mobile-frame { width: 100%; max-width: 412px; height: 100vh; background: #f4f6f9; position: relative; overflow-y: auto; box-shadow: 0 12px 30px rgba(0,0,0,0.15); display: flex; flex-direction: column; }
+    
+    .page { display: none; flex-direction: column; height: 100%; }
+    .page.active { display: flex; }
+
+    /* Header */
+    .home-header { background-color: #ffffff; padding: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .user-info-section { display: flex; align-items: center; gap: 10px; }
+    .cbe-birr-icon { background: #6a1b9a; color: #ffffff; font-weight: 900; padding: 4px 6px; border-radius: 6px; font-size: 11px; }
+    .user-details h4 { font-size: 14px; font-weight: 700; color: #6a1b9a; }
+    .user-details p { font-size: 10px; color: #666; }
+    .lang-badge { border: 1px solid #6a1b9a; padding: 3px 8px; border-radius: 12px; font-size: 11px; color: #6a1b9a; cursor: pointer; }
+
+    /* Balance Card */
+    .account-card { background: linear-gradient(135deg, #6a1b9a, #4a148c); border-radius: 16px; padding: 16px; color: white; margin: 20px 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .card-top { display: flex; gap: 12px; margin-bottom: 15px; }
+    .card-logo-box { width: 45px; height: 45px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 4px; }
+    .card-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .card-bank-info h5 { font-size: 13px; }
+    .card-bank-info p { font-size: 10px; opacity: 0.8; }
+    .balance-container { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .bal-title { font-size: 10px; opacity: 0.8; }
+    .bal-amount { font-size: 14px; font-weight: bold; margin-top: 2px; }
+
+    /* Grid */
+    .quick-access-title { color: #333; font-size: 12px; font-weight: bold; margin: 0 16px 10px 16px; }
+    .grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 16px; }
+    .grid-card { background: #ffffff; border: 1px solid #f0f0f0; border-radius: 12px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 75px; cursor: pointer; }
+    .grid-card i { font-size: 18px; color: #6a1b9a; margin-bottom: 6px; }
+    .grid-card span { font-size: 9px; color: #6a1b9a; font-weight: 600; }
+
+    /* Nav */
+    .bottom-nav { background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #eee; position: sticky; bottom: 0; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 9px; color: #757575; }
+    .floating-home-btn { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); background: #6a1b9a; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(106, 27, 154, 0.4); border: 4px solid white; cursor: pointer; }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee-container {
+      position: absolute;
+      top: 25.5%;
+      left: 42%;
+      width: 16%;
+      height: 2.2%;
+      overflow: hidden;
+      white-space: nowrap;
+      color: #ecc478;
+      font-size: 11px;
+      font-weight: 500;
+      z-index: 10;
+      background: #651d78;
+    }
+    .marquee-text {
+      display: inline-block;
+      animation: marquee 5s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-frame">
+    
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+      <div style="position: relative; width: 100%; max-width: 412px; margin: 0 auto;">
+        <img src="home_banner (1).png" alt="Home Screen" style="width: 100%; display: block;">
+        
+        <!-- Top mask -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 3.5%; background: #6b1d7f; z-index: 5;"></div>
+        <!-- Bottom mask -->
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 4.5%; background: #000000; z-index: 5;"></div>
+        
+        <!-- Invisible clickable overlay for 'To CBE Account' -->
+        <div onclick="showPage('send-money-page')" style="position: absolute; top: 44.5%; left: 51.5%; width: 21%; height: 8.5%; cursor: pointer; background: transparent; z-index: 10;"></div>
+        
+        <!-- Marquee overlay for 'JUREYJ !' -->
+        <div class="marquee-container">
+          <div class="marquee-text">JUREYJ !</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Send Money Page -->
+    <div id="send-money-page" class="page">
+      <div style="position: relative; width: 100%; max-width: 412px; margin: 0 auto;">
+        <img src="cbe_send_money.png" alt="Send Money" style="width: 100%; display: block;">
+        
+        <!-- Top mask -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 3.5%; background: #6b1d7f; z-index: 5;"></div>
+        <!-- Bottom mask -->
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 4.5%; background: #000000; z-index: 5;"></div>
+
+        <!-- Invisible back button overlay over the back arrow area -->
+        <div onclick="showPage('home-page')" style="position: absolute; top: 2%; left: 2%; width: 12%; height: 6%; cursor: pointer; background: transparent; z-index: 10;"></div>
+        
+        <!-- Interactive account number input -->
+        <input type="number" id="input-recipient" placeholder="የተቀባይ መለያ ቁጥር" 
+               style="position: absolute; top: 12%; left: 18%; width: 75%; height: 7%; background: transparent; border: none; outline: none; color: #000; font-size: 16px; z-index: 5;">
+        
+        <!-- Interactive amount input -->
+        <input type="number" id="input-amount" placeholder="መጠን" 
+               style="position: absolute; top: 25%; left: 18%; width: 75%; height: 7%; background: transparent; border: none; outline: none; color: #000; font-size: 16px; z-index: 5;">
+        
+        <!-- Interactive reason input -->
+        <input type="text" id="input-reason" placeholder="ምክንያት" 
+               style="position: absolute; top: 34%; left: 18%; width: 75%; height: 7%; background: transparent; border: none; outline: none; color: #000; font-size: 16px; z-index: 5;">
+               
+        <!-- Submit Button Overlay -->
+        <div id="btn-send-money" onclick="alert('ገንዘብ ተላከ')" style="position: absolute; top: 43%; left: 8%; width: 84%; height: 7%; z-index: 10; cursor: pointer; background: transparent;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const translations = {
+      AM: {
+        headerTitle: "ሲቢኢ ብር ፕላስ",
+        headerSub: "ባሉበት ሁሉ አለ!",
+        langBtn: "አማ",
+        balTitle1: "ቀሪ ሒሳብ (ብር)",
+        balTitle2: "ሽልማት (Pts)",
+        menuTitle: "መቆጣጠሪያ",
+        labelBank: "የተገናኘ ባንክ",
+        labelSend: "ገንዘብ መላክ",
+        labelToCbe: "ወደ ሲቢኢ ሂሳብ",
+        labelAirtime: "የአየር ጊዜ",
+        labelCash: "ጥሬ ገንዘብ",
+        labelPackage: "የአየር ጥቅል",
+        labelSchedule: "የተቀጠረ ክፍያ",
+        labelMagic: "ማጂክፔይ",
+        otherServices: "ሌሎች አገልግሎቶች",
+        labelTransfer: "ገንዘብ ማስተላለፍ",
+        labelFinance: "ዋስትና እና ፋይናንስ",
+        labelFuel: "ለነዳጅ ክፍያ",
+        labelTicket: "ኢ-ቲኬቲንግ",
+        navPay: "ክፍያ",
+        navHome: "መነሻ",
+        navMini: "ሚኒ አፕ",
+        navOther: "ሌሎች",
+        inputRecipient: "የተቀባይ መለያ ቁጥር",
+        inputAmount: "መጠን",
+        inputReason: "ምክንያት",
+        sendMoneyAlert: "ገንዘብ ተላከ"
+      },
+      EN: {
+        headerTitle: "CBE Birr Plus",
+        headerSub: "Everywhere you go!",
+        langBtn: "Eng",
+        balTitle1: "Balance (ETB)",
+        balTitle2: "Rewards (Pts)",
+        menuTitle: "Quick Access",
+        labelBank: "Linked Bank",
+        labelSend: "Send Money",
+        labelToCbe: "To CBE Account",
+        labelAirtime: "Airtime",
+        labelCash: "Cash",
+        labelPackage: "Package",
+        labelSchedule: "Scheduled Pay",
+        labelMagic: "MagicPay",
+        otherServices: "Other Services",
+        labelTransfer: "Transfer",
+        labelFinance: "Finance",
+        labelFuel: "Fuel Payment",
+        labelTicket: "E-Ticketing",
+        navPay: "Pay",
+        navHome: "Home",
+        navMini: "Mini App",
+        navOther: "Other",
+        inputRecipient: "Recipient Account Number",
+        inputAmount: "Amount",
+        inputReason: "Reason",
+        sendMoneyAlert: "Money Sent"
+      }
+    };
+
+    let currentLanguage = 'AM';
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === 'AM' ? 'EN' : 'AM';
+      updateUI();
+    }
+
+    function updateUI() {
+      const t = translations[currentLanguage];
+      
+      document.getElementById('input-recipient').placeholder = t.inputRecipient;
+      document.getElementById('input-amount').placeholder = t.inputAmount;
+      document.getElementById('input-reason').placeholder = t.inputReason;
+      
+      document.getElementById('btn-send-money').onclick = () => alert(t.sendMoneyAlert);
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
